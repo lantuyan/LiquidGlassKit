@@ -100,23 +100,27 @@ struct LiquidGlass {
 
     static let regular = Self.init(
         shaderUniforms: .init(
-            glassThickness: 10,
+            glassThickness: 12,
             refractiveIndex: 1.5,
-            dispersionStrength: 5,
-            fresnelDistanceRange: 70,
-            fresnelIntensity: 0,
-            fresnelEdgeSharpness: 0,
-            glareDistanceRange: 30,
+            dispersionStrength: 6,
+            fresnelDistanceRange: 50,
+            fresnelIntensity: 0.15,
+            fresnelEdgeSharpness: -0.2,
+            glareDistanceRange: 28,
             glareAngleConvergence: 0.1,
-            glareOppositeSideBias: 1,
-            glareIntensity: 0.1,
-            glareEdgeSharpness: -0.15,
+            glareOppositeSideBias: 1.05,
+            glareIntensity: 0.12,
+            glareEdgeSharpness: -0.2,
             glareDirectionOffset: -.pi / 4,
         ),
         backgroundTextureSizeCoefficient: 1,
         backgroundTextureScaleCoefficient: 0.2,
         backgroundTextureBlurRadius: 0.3,
-        tintColor: UIColor { $0.userInterfaceStyle == .dark ? #colorLiteral(red: 0, green: 0.04958364581, blue: 0.09951775161, alpha: 0.7981493615) : #colorLiteral(red: 0.9023525731, green: 0.9509486998, blue: 1, alpha: 0.8002892298) }//.systemBackground.withAlphaComponent(0.8),
+        // Mimic iOS 26 UIGlassEffect(.regular): neutral, low-saturation tint with high transparency
+        // so the underlying content reads through, with subtle edge-light & dispersion doing the work.
+        tintColor: UIColor { $0.userInterfaceStyle == .dark
+            ? #colorLiteral(red: 0.15, green: 0.16, blue: 0.18, alpha: 0.62)
+            : #colorLiteral(red: 0.96, green: 0.97, blue: 0.99, alpha: 0.6) }
     )
 }
 

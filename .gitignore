@@ -1,0 +1,16 @@
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+
+# Build outputs
+Demo/build/
+Demo/build-ios18/
+Demo/LGDemo.xcodeproj/
+
+# macOS
+.DS_Store

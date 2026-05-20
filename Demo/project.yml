@@ -1,0 +1,40 @@
+name: LGDemo
+options:
+  bundleIdPrefix: com.lantuyan.lgdemo
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+packages:
+  LiquidGlassKit:
+    path: ../
+
+targets:
+  LGDemo:
+    type: application
+    platform: iOS
+    sources:
+      - LGDemo
+    info:
+      path: LGDemo/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: "Default"
+                UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).SceneDelegate"
+        UIRequiredDeviceCapabilities:
+          - armv7
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lantuyan.lgdemo
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - package: LiquidGlassKit
+        product: LiquidGlassKit
